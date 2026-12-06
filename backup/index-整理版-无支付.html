@@ -1,0 +1,2430 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fdf2f8" />
+    <meta name="description" content="椰梨电竞 · 专属日常预存表 / 天使福利表 / 陪玩价格表" />
+    <title>椰梨电竞 · 专属价格表</title>
+
+    <!--
+    ==========================================================================
+    椰梨电竞 · 专属价格表（单文件网页 index.html）
+    --------------------------------------------------------------------------
+    想改内容，只看这三处：
+      1. 文字 / 价格 / 福利 / 客服号  →  文件末尾的【第 1 区】（第一个 <script>）
+      2. 长段文案（陪玩简介、下单须知）→  <body> 里带 ✏️ 标记的地方
+      3. 图片                        →  images/ 目录下的 logo.webp、banner.webp
+    其余部分（<style> 样式、【第 2 区】逻辑）属于固定代码，不改内容就不用动。
+    ==========================================================================
+    -->
+
+    <style>
+      /* =============================================================================
+      主题配色（想整站换色，只改下面 :root 里的变量即可）
+      --pink / --pink-dark / --pink-soft  主粉色系
+      --accent                            辅助紫色
+      --bg / --card                       背景与卡片底色
+      --text / --text2                    正文与次要文字颜色
+      --line                              分割线颜色
+      --radius / --shadow                 圆角与阴影
+      ============================================================================= */
+      :root {
+        --pink: #d4558a;
+        --pink-dark: #a93e6b;
+        --pink-soft: #fbe4ee;
+        --accent: #8b7bb8;
+        --bg: #fdf2f8;
+        --card: #ffffff;
+        --text: #831843;
+        --text2: #9d5c73;
+        --line: #f5d9e6;
+        --radius: 14px;
+        --shadow: 0 4px 20px rgba(212, 85, 138, 0.16), 0 1px 4px rgba(0, 0, 0, 0.04);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        color: var(--text);
+        background-color: #f6d7e4;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='66'%3E%3Cpath d='M20 30c-8-5-11-8-11-13 0-4 4-7 8-7 2 0 4 1 5 4 1-3 3-4 5-4 4 0 8 3 8 7 0 5-3 8-11 13z' fill='%23ffffff' opacity='.58'/%3E%3Cpath d='M58 64c-8-5-11-8-11-13 0-4 4-7 8-7 2 0 4 1 5 4 1-3 3-4 5-4 4 0 8 3 8 7 0 5-3 8-11 13z' fill='%23ffffff' opacity='.58'/%3E%3C/svg%3E");
+        background-size: 76px 66px;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .app {
+        position: relative;
+        width: 100%;
+        max-width: 430px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background-color: rgba(253, 242, 248, 0.94);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56'%3E%3Cpath d='M18 26c-6-4-9-7-9-11 0-3 3-5 6-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 6 2 6 5 0 4-3 7-9 11z' fill='%23ffffff' opacity='.5'/%3E%3Cpath d='M50 54c-6-4-9-7-9-11 0-3 3-5 6-5 2 0 3 1 4 3 1-2 2-3 4-3 3 0 6 2 6 5 0 4-3 7-9 11z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E");
+        background-size: 64px 56px;
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
+      }
+      /* ---------- 顶部标题栏 ---------- */
+      .topbar {
+        flex: none;
+        height: calc(44px + env(safe-area-inset-top));
+        padding-top: env(safe-area-inset-top);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(253, 242, 248, 0.92);
+        backdrop-filter: blur(8px);
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(245, 217, 230, 0.7);
+        z-index: 5;
+      }
+      .topbar .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--pink);
+        margin: 0 6px;
+        opacity: 0.6;
+      }
+      /* ---------- 页面滚动容器 ---------- */
+      .page {
+        flex: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 82px;
+      }
+      .page::-webkit-scrollbar {
+        width: 0;
+      }
+      /* ---------- 首页横幅 ---------- */
+      .banner-wrap {
+        padding: 12px 12px 0;
+      }
+      .banner {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 406/228;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: #fbe4ee;
+      }
+      .slides {
+        display: flex;
+        height: 100%;
+        transition: transform 0.45s cubic-bezier(0.22, 0.9, 0.25, 1);
+      }
+      .slide {
+        flex: 0 0 100%;
+        position: relative;
+        height: 100%;
+        overflow: hidden;
+      }
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        padding-top: 8px;
+      }
+      .dots span {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #e7bed2;
+        transition: 0.25s;
+      }
+      .dots span.on {
+        width: 14px;
+        border-radius: 3px;
+        background: var(--pink);
+      }
+      /* 横幅第 1 屏：预存表 */
+      .s1 {
+        background: linear-gradient(135deg, #fff3f8 0%, #fbd6e5 55%, #f4bbd4 100%);
+      }
+      .s1:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 120px;
+        height: 100%;
+        background-image:
+          linear-gradient(45deg, #2b0b18 25%, transparent 25%, transparent 75%, #2b0b18 75%),
+          linear-gradient(45deg, #2b0b18 25%, #fff 25%, #fff 75%, #2b0b18 75%);
+        background-size: 14px 14px;
+        background-position:
+          0 0,
+          7px 7px;
+        opacity: 0.08;
+      }
+      .s1 .art {
+        position: absolute;
+        left: -18px;
+        bottom: -22px;
+        width: 45%;
+        filter: drop-shadow(0 6px 10px rgba(168, 62, 107, 0.18));
+      }
+      .s1 .mini {
+        position: absolute;
+        left: 14px;
+        top: 12px;
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #a93e6b;
+        border: 1px solid rgba(169, 62, 107, 0.4);
+        border-radius: 20px;
+        padding: 3px 9px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .s1 .panel {
+        position: absolute;
+        right: 8px;
+        top: 9px;
+        bottom: 9px;
+        width: 54%;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid #fff;
+        border-radius: 12px;
+        padding: 7px 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        box-shadow: 0 4px 14px rgba(169, 62, 107, 0.12);
+      }
+      .s1 .panel h3 {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+      }
+      .s1 .panel .en {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+        color: #c17a99;
+        margin-bottom: 3px;
+      }
+      .s1 .row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 8px;
+        line-height: 1.4;
+        color: #7c3651;
+        background: #fff6fa;
+        border-radius: 6px;
+        padding: 2px 5px;
+        border: 1px solid #fbe0ec;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .s1 .row b {
+        font-size: 9.5px;
+        color: #d4558a;
+        min-width: 31px;
+      }
+      .s1 .row span {
+        flex: 1;
+        color: #8c4a63;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* 横幅第 2 屏：天使福利 */
+      .s2 {
+        background: linear-gradient(160deg, #fff8ee, #fce3c8 70%, #f7cfa8);
+      }
+      .s2 .top {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 54px;
+        background: linear-gradient(#fbe3ec, #fbd9e8);
+        border-bottom: 1.5px dashed rgba(214, 85, 138, 0.35);
+      }
+      .s2 .top h3 {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 14px;
+        text-align: center;
+        font-size: 15px;
+        letter-spacing: 1px;
+        color: #b3466f;
+      }
+      .s2 .top .en {
+        position: absolute;
+        right: 10px;
+        top: 8px;
+        font-size: 7px;
+        letter-spacing: 1px;
+        color: #c58fa6;
+      }
+      .s2 .vip {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        top: 62px;
+        bottom: 10px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 6px;
+        align-content: start;
+      }
+      .s2 .v {
+        display: flex;
+        gap: 4px;
+        align-items: flex-start;
+        font-size: 9px;
+        line-height: 1.45;
+        color: #8a4a5f;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 6px;
+        padding: 3px 5px;
+      }
+      .s2 .v b {
+        color: #c4487a;
+        font-size: 9px;
+        white-space: nowrap;
+      }
+      .s2 .paw {
+        position: absolute;
+        left: 8px;
+        bottom: 6px;
+        font-size: 9px;
+        color: #c58fa6;
+        letter-spacing: 1px;
+        opacity: 0.8;
+      }
+      /* 横幅第 3 屏：找我玩 ---------- */
+      .s3 {
+        background: linear-gradient(135deg, #f7f0ff, #e9e1fa 60%, #dcd2f4);
+      }
+      .s3 .card {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 14px;
+        padding: 12px 14px;
+        border: 1.5px solid #fff;
+        box-shadow: 0 6px 18px rgba(90, 70, 140, 0.15);
+      }
+      .s3 .card .tag {
+        display: inline-block;
+        font-size: 8px;
+        letter-spacing: 1px;
+        color: #7d6ab0;
+        border: 1px solid rgba(125, 106, 176, 0.45);
+        border-radius: 10px;
+        padding: 1px 6px;
+        margin-bottom: 6px;
+      }
+      .s3 .card .kook {
+        font-size: 8px;
+        letter-spacing: 1px;
+        color: #8b7bb8;
+      }
+      .s3 .card .num {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #6c5aa0;
+        line-height: 1.1;
+      }
+      .s3 .card .btm {
+        font-size: 8px;
+        color: #9787c0;
+        margin-top: 4px;
+      }
+      .s3 .art {
+        position: absolute;
+        right: -16px;
+        bottom: -10px;
+        width: 47%;
+      }
+      .s3 .star {
+        position: absolute;
+        right: 14%;
+        top: 14%;
+        font-size: 10px;
+        color: #fff;
+        opacity: 0.9;
+      }
+      /* 欢迎卡 */
+      .sec {
+        padding: 16px 12px 4px;
+      }
+      .welcome {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 8px 12px;
+        box-shadow: var(--shadow);
+        margin-top: 12px;
+      }
+      .welcome img {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        object-fit: cover;
+        background: var(--pink-soft);
+        flex: none;
+      }
+      .welcome .t {
+        min-width: 0;
+      }
+      .welcome .name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .welcome .desc {
+        font-size: 12px;
+        color: var(--text2);
+        margin-top: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      /* 小节标题 */
+      .sec-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .sec-head h2 {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding-left: 8px;
+        position: relative;
+        line-height: 1.2;
+      }
+      .sec-head h2:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 4px;
+        bottom: 3px;
+        width: 3px;
+        border-radius: 2px;
+        background: linear-gradient(var(--pink), var(--accent));
+      }
+      .sec-head em {
+        font-style: normal;
+        font-size: 13px;
+        color: var(--text2);
+      }
+      /* 价格表格子 ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .cat {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 10px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(212, 85, 138, 0.07);
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s;
+        border: 1px solid rgba(245, 217, 230, 0.9);
+        aspect-ratio: 1/1;
+        justify-content: center;
+      }
+      .cat:active {
+        transform: scale(0.96);
+        box-shadow: 0 1px 6px rgba(212, 85, 138, 0.12);
+      }
+      .cat .ic {
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg, #fff0f6, #fbe4ee);
+        color: var(--pink);
+        border: 1px solid #f9d8e8;
+      }
+      .cat .ic svg {
+        width: 22px;
+        height: 22px;
+        stroke-width: 1.7;
+      }
+      .cat .ic.alt {
+        background: linear-gradient(145deg, #f2eefd, #e8e1f8);
+        color: var(--accent);
+        border-color: #e2d9f5;
+      }
+      .cat .nm {
+        font-size: 12.5px;
+        line-height: 1.35;
+        text-align: center;
+        font-weight: 600;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        padding: 0 2px;
+      }
+      .cat .tagline {
+        display: none;
+      }
+      /* 页脚小字 ---------- */
+      .foot {
+        padding: 18px 12px 0;
+        text-align: center;
+        font-size: 10px;
+        color: #b9869c;
+        letter-spacing: 0.5px;
+      }
+      /* ---------- 底部导航 ---------- */
+      .tabbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: calc(56px + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--line);
+        display: flex;
+        z-index: 6;
+      }
+      .tabbar .tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        color: #b48a9c;
+        font-size: 11px;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .tabbar .tab svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 1.7;
+      }
+      .tabbar .tab.on {
+        color: var(--pink);
+        font-weight: 700;
+      }
+      /* 侧边客服按钮 ---------- */
+      .fab {
+        position: fixed;
+        right: max(0px, calc(50% - 250px));
+        top: 48%;
+        transform: translateY(-50%);
+        z-index: 7;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 9px 6px;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        background: linear-gradient(160deg, #e777a6, #c7447c);
+        border-radius: 16px 0 0 16px;
+        box-shadow: 0 4px 16px rgba(199, 68, 124, 0.35);
+      }
+      .fab svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.9;
+      }
+      .fab span {
+        font-size: 9px;
+        line-height: 1.1;
+        letter-spacing: 1px;
+        writing-mode: horizontal-tb;
+        width: 11px;
+        text-align: center;
+      }
+      /* ---------- 遮罩层与底部弹层 ---------- */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(43, 11, 24, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        z-index: 20;
+        backdrop-filter: blur(2px);
+      }
+      .overlay.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .sheet {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        width: 100%;
+        max-width: 430px;
+        height: auto;
+        max-height: 86%;
+        transform: translate(-50%, 101%);
+        transition: transform 0.34s cubic-bezier(0.3, 0.9, 0.3, 1);
+        background: var(--bg);
+        border-radius: 20px 20px 0 0;
+        z-index: 21;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 -8px 30px rgba(43, 11, 24, 0.25);
+        overflow: hidden;
+      }
+      .sheet.on {
+        transform: translate(-50%, 0);
+      }
+      .sheet-head {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.96);
+        border-bottom: 1px solid var(--line);
+        position: relative;
+        z-index: 2;
+      }
+      .sheet-head:before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 6px;
+        transform: translateX(-50%);
+        width: 38px;
+        height: 3px;
+        border-radius: 2px;
+        background: #efd3e0;
+      }
+      .sheet-head .back {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--pink);
+        font-size: 20px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding-bottom: 3px;
+      }
+      .sheet-head h3 {
+        font-size: 15px;
+        font-weight: 700;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .sheet-head .x {
+        border: none;
+        background: none;
+        font-size: 19px;
+        color: #c495a8;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .sheet-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+      }
+      .sheet-body::-webkit-scrollbar {
+        width: 0;
+      }
+      /* 弹层内容：小标题 / 表格 / 提示 / 卡片 / 列表 / 段落 ---------- */
+      .dsub {
+        font-size: 11px;
+        color: var(--text2);
+        letter-spacing: 1px;
+        text-align: center;
+        margin: -4px 0 12px;
+      }
+      .dh {
+        position: relative;
+        margin: 16px 0 8px;
+        text-align: center;
+      }
+      .dh span {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #8a2850;
+        background: linear-gradient(180deg, #ffe9f2, #f9cfe1);
+        border: 1.5px solid #fff;
+        padding: 5px 16px;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(212, 85, 138, 0.14);
+      }
+      .dh:before,
+      .dh:after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        height: 1px;
+        width: 22%;
+        background: linear-gradient(90deg, transparent, #efc3d8);
+      }
+      .dh:before {
+        left: 0;
+      }
+      .dh:after {
+        right: 0;
+        background: linear-gradient(270deg, transparent, #efc3d8);
+      }
+      .tbl {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(212, 85, 138, 0.06);
+      }
+      .tbl table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .tbl th {
+        background: #fce7f0;
+        color: #a93e6b;
+        font-weight: 700;
+        padding: 7px 6px;
+        font-size: 11.5px;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+      }
+      .tbl th:first-child {
+        text-align: left;
+        padding-left: 12px;
+      }
+      .tbl td {
+        padding: 8px 6px;
+        border-top: 1px solid #fbebf2;
+        color: #7f3a56;
+        line-height: 1.45;
+      }
+      .tbl td:first-child {
+        padding-left: 12px;
+        font-weight: 700;
+        color: #7c2a4a;
+        white-space: nowrap;
+      }
+      .tbl td.mid {
+        text-align: center;
+        color: #c7447c;
+        font-weight: 700;
+      }
+      /* 3 列表格：等级 / 价格 / 说明 */
+      .tbl.t3 th:nth-child(2) {
+        text-align: center;
+      }
+      .tbl.t3 th:last-child {
+        text-align: left;
+        padding-left: 14px;
+      }
+      .tbl.t3 td.mid {
+        text-align: center;
+        color: #c7447c;
+        font-weight: 700;
+      }
+      .tbl.t3 td:last-child {
+        text-align: left;
+        padding-left: 14px;
+        color: #7f3a56;
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+      /* 4 列表格：玩法 / 时长 / 价格 / 保底或赠送 */
+      .tbl.t4 th:nth-child(3) {
+        text-align: center;
+      }
+      .tbl.t4 th:last-child {
+        text-align: right;
+        padding-right: 10px;
+      }
+      .tbl.t4 td:last-child {
+        text-align: right;
+        padding-right: 10px;
+        color: #9d5c73;
+        font-size: 11.5px;
+      }
+      .tbl.t4 td:nth-child(3) {
+        text-align: center;
+      }
+      .note {
+        margin-top: 8px;
+        background: #fff7fa;
+        border: 1px dashed #f2c6d8;
+        border-radius: 10px;
+        padding: 9px 10px;
+        font-size: 11.5px;
+        line-height: 1.65;
+        color: #96526d;
+      }
+      .note b {
+        color: #c7447c;
+      }
+      .chips {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+      .chip {
+        background: #3d1020;
+        border-radius: 10px;
+        padding: 8px 9px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #ffe3ef;
+        box-shadow: 0 2px 8px rgba(61, 16, 32, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+      .chip .k {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: #ffb3d2;
+        white-space: nowrap;
+      }
+      .chip .v {
+        font-size: 11px;
+        line-height: 1.2;
+      }
+      .chip.wide {
+        grid-column: span 2;
+      }
+      .chip .tag {
+        position: absolute;
+        right: 7px;
+        top: 4px;
+        font-size: 8px;
+        color: #e79ec0;
+        letter-spacing: 0.5px;
+      }
+      .bullets {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 8px 12px;
+      }
+      .bullets li {
+        list-style: none;
+        position: relative;
+        padding: 6px 0 6px 14px;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #7f3a56;
+        border-bottom: 1px dashed #f8dfea;
+      }
+      .bullets li:last-child {
+        border-bottom: none;
+      }
+      .bullets li:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 12px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #f0a8c6;
+      }
+      .dtext {
+        font-size: 12.5px;
+        line-height: 1.75;
+        color: #7f3a56;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 13px;
+      }
+      .center {
+        text-align: center;
+      }
+      .dmuted {
+        text-align: center;
+        font-size: 10.5px;
+        color: #b9869c;
+        margin-top: 14px;
+        letter-spacing: 0.5px;
+      }
+      /* 联系客服弹层 ---------- */
+      .contact {
+        text-align: center;
+        padding-top: 6px;
+      }
+      .contact .big {
+        width: 92px;
+        height: 92px;
+        border-radius: 26px;
+        background: var(--pink-soft);
+        margin: 0 auto 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        box-shadow: var(--shadow);
+      }
+      .contact .big img {
+        width: 88px;
+        height: 88px;
+        object-fit: contain;
+      }
+      .contact h2 {
+        font-size: 19px;
+        letter-spacing: 1px;
+      }
+      .contact .sub {
+        font-size: 11px;
+        color: var(--text2);
+        margin-top: 4px;
+        letter-spacing: 1px;
+      }
+      .contact .kookbox {
+        margin: 14px 0;
+        background: #3d1020;
+        border-radius: 14px;
+        padding: 14px 14px;
+        color: #ffe3ef;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 6px 18px rgba(61, 16, 32, 0.22);
+      }
+      .contact .kookbox .l {
+        text-align: left;
+      }
+      .contact .kookbox .l em {
+        font-style: normal;
+        font-size: 9px;
+        letter-spacing: 2px;
+        color: #e79ec0;
+      }
+      .contact .kookbox .num {
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        line-height: 1.2;
+      }
+      .contact .kookbox button {
+        border: none;
+        background: #ffb3d2;
+        color: #3d1020;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 7px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+      }
+      .contact .ways {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .contact .way {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        text-align: left;
+      }
+      .contact .way em {
+        font-style: normal;
+        font-size: 9px;
+        color: #c48ca2;
+        letter-spacing: 1px;
+      }
+      .contact .way p {
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 3px;
+        color: #7c2a4a;
+        word-break: break-all;
+      }
+      .contact .hours {
+        margin-top: 12px;
+        font-size: 11px;
+        color: var(--text2);
+      }
+      .contact .tipbox {
+        margin-top: 16px;
+        text-align: left;
+        background: #fff;
+        border: 1.5px dashed #f2c6d8;
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 11.5px;
+        line-height: 1.7;
+        color: #96526d;
+      }
+      .contact .tipbox b {
+        color: #c7447c;
+      }
+      /* 「我的」页面 ---------- */
+      .mine {
+        padding: 14px 12px 0;
+      }
+      .mine-card {
+        background: linear-gradient(135deg, #f9d3e4, #f2b7d2);
+        border-radius: 18px;
+        padding: 16px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      .mine-card:after {
+        content: '';
+        position: absolute;
+        right: -24px;
+        top: -24px;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .mine-card img {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: #fff;
+        object-fit: contain;
+        flex: none;
+      }
+      .mine-card .t h3 {
+        font-size: 16px;
+        letter-spacing: 0.5px;
+      }
+      .mine-card .t p {
+        font-size: 11px;
+        opacity: 0.9;
+        margin-top: 3px;
+      }
+      .mine-card .lv {
+        margin-left: auto;
+        font-size: 10px;
+        background: rgba(255, 255, 255, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        padding: 3px 9px;
+        border-radius: 20px;
+        white-space: nowrap;
+        z-index: 1;
+      }
+      .mine-stat {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .mine-stat div {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        text-align: center;
+        padding: 10px 4px;
+      }
+      .mine-stat b {
+        display: block;
+        font-size: 16px;
+        color: var(--pink);
+      }
+      .mine-stat span {
+        font-size: 10px;
+        color: var(--text2);
+      }
+      .list {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .list .li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 14px;
+        border-bottom: 1px solid #fbebf2;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .list .li:last-child {
+        border-bottom: none;
+      }
+      .list .li .ico {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: #fff0f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--pink);
+      }
+      .list .li .ico svg {
+        width: 16px;
+        height: 16px;
+        stroke-width: 1.8;
+      }
+      .list .li span {
+        flex: 1;
+        color: #7c2a4a;
+      }
+      .list .li .arrow {
+        color: #d9b4c5;
+        font-size: 14px;
+      }
+      .list .li small {
+        color: #b9869c;
+        font-size: 11px;
+      }
+      /* 陪玩简介 / 下单须知页面 ---------- */
+      .doc {
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 2px 10px rgba(212, 85, 138, 0.06);
+      }
+      .doc h3 {
+        font-size: 14px;
+        color: #a93e6b;
+        margin-bottom: 6px;
+        padding-left: 8px;
+        position: relative;
+      }
+      .doc h3:before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 2px;
+        bottom: 2px;
+        width: 3px;
+        border-radius: 2px;
+        background: var(--pink);
+      }
+      .doc p {
+        font-size: 12.5px;
+        line-height: 1.8;
+        color: #7f3a56;
+      }
+      .doc + .doc {
+        margin-top: 10px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .step {
+        background: #fff7fa;
+        border: 1px dashed #f2c6d8;
+        border-radius: 10px;
+        padding: 9px;
+      }
+      .step em {
+        font-style: normal;
+        font-size: 10px;
+        color: #c7447c;
+        font-weight: 700;
+      }
+      .step p {
+        font-size: 11px;
+        color: #96526d;
+        line-height: 1.5;
+        margin-top: 3px;
+      }
+      /* 轻提示 ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        top: calc(64px + env(safe-area-inset-top));
+        transform: translate(-50%, -12px);
+        background: rgba(61, 16, 32, 0.92);
+        color: #ffe3ef;
+        font-size: 12px;
+        padding: 8px 16px;
+        border-radius: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.25s;
+        z-index: 30;
+        white-space: nowrap;
+      }
+      .toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .hidden {
+        display: none;
+      }
+      /* 桌面端适配 ---------- */
+      @media (min-width: 520px) {
+        .app {
+          border-radius: 24px;
+          height: calc(100% - 32px);
+          margin: 16px 0;
+          border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        .sheet {
+          bottom: 16px;
+          border-radius: 20px;
+          max-height: calc(100% - 32px);
+          box-shadow: 0 20px 60px rgba(43, 11, 24, 0.35);
+        }
+        .sheet.on {
+          transform: translate(-50%, 0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="app" id="app">
+      <!-- ==================== 顶部标题栏 ==================== -->
+      <header class="topbar">
+        <span id="topTitle">椰梨电竞</span>
+      </header>
+
+      <!-- ==================== 页面 1 / 首页 ==================== -->
+      <main class="page" id="page-home">
+        <!-- 横幅：三屏的文字都来自【第 1 区】，这里不需要写内容 -->
+        <div class="banner-wrap">
+          <div class="banner" id="banner">
+            <div class="slides" id="slides"></div>
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
+
+        <!-- 欢迎卡：店名和标语来自【第 1 区】的 SHOP -->
+        <section class="sec" style="padding-bottom: 0">
+          <div class="welcome">
+            <img data-img="logo" alt="店铺 logo" />
+            <div class="t">
+              <div class="name" id="welcomeName">捣蛋鬼电竞</div>
+              <div class="desc" id="welcomeDesc">欢迎光临捣蛋鬼电竞，祝你天天开心呀！</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 价格表：格子由【第 1 区】的 PRICE_CATEGORIES 自动生成 -->
+        <section class="sec">
+          <div class="sec-head">
+            <h2>价格表</h2>
+            <em>点击下方查看菜单</em>
+          </div>
+          <div class="grid" id="grid"></div>
+        </section>
+
+        <div class="foot">· DDG CLUB · 最终解释权归捣蛋鬼电竞所有 ·</div>
+      </main>
+
+      <!-- ==================== 页面 2 / 陪玩简介 ==================== -->
+      <!-- ✏️ 可改：本页所有文字都在下面这些 <p> 里，直接改文字即可 -->
+      <main class="page hidden" id="page-intro">
+        <section class="sec">
+          <div class="sec-head">
+            <h2>陪玩简介</h2>
+            <em>ABOUT US</em>
+          </div>
+
+          <div class="doc">
+            <h3>关于我们</h3>
+            <p>
+              捣蛋鬼电竞是一支主打「情绪价值 +
+              保底陪玩」的小队，主营三角洲行动等项目的陪玩与开黑服务。店里不催单、不摆烂，主打一个陪你开心、稳稳上分。
+            </p>
+          </div>
+
+          <div class="doc">
+            <h3>在店档位</h3>
+            <p>
+              娱乐档「捣蛋鬼」：35r/h，主打陪伴和情绪价值，无技术客诉。<br />
+              技术档「中鬼 / 大鬼 / 大王鬼」：50 / 70 / 100r/h，按人头标准结算，具体见基础价格表。
+            </p>
+          </div>
+
+          <div class="doc">
+            <h3>接单流程</h3>
+            <div class="steps">
+              <div class="step">
+                <em>01 进频道</em>
+                <p>KOOK 搜索 000513，进频道找客服。</p>
+              </div>
+              <div class="step">
+                <em>02 选档位</em>
+                <p>说明玩法、时长、需要几位陪玩。</p>
+              </div>
+              <div class="step">
+                <em>03 付定金</em>
+                <p>确认价格后支付，客服安排打手。</p>
+              </div>
+              <div class="step">
+                <em>04 开局</em>
+                <p>准时上号，结束后按保底结算。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="doc">
+            <h3>营业时间</h3>
+            <p>每天 12:00 — 次日 02:00，节假日不休；深夜单请提前一小时预约。</p>
+          </div>
+        </section>
+        <div class="foot">· 玩的开心，也请注意休息 ·</div>
+      </main>
+
+      <!-- ==================== 页面 3 / 下单须知 ==================== -->
+      <!-- ✏️ 可改：清单条目在下面的 <li>，说明文案在下面的 <p> -->
+      <main class="page hidden" id="page-notice">
+        <section class="sec">
+          <div class="sec-head">
+            <h2>下单须知</h2>
+            <em>PLEASE READ</em>
+          </div>
+
+          <ul class="bullets">
+            <li>体验单 80w、保底单 50w 视为卡保底，卡保底不计入保底额度。</li>
+            <li>连炸 3 把，打手需主动询问是否换人；连炸 5 把强制换人。</li>
+            <li>炸补保险价值超过 50w 无炸补，超出部分计入保底；炸补 30w，丢包视为炸单。</li>
+            <li>双倒（不含张姐自救、巴克什老板呆在飞鼠、航天呆在飞升等加餐）老板兜底本局物资白送。</li>
+            <li>保底单默认双倍；小时单除娱乐档外，双倍需包撤一把 +500w。</li>
+            <li>1p2 不加钱，1p1 需加 10r/h，甜蜜单加 20r/h。</li>
+          </ul>
+
+          <div class="doc" style="margin-top: 10px">
+            <h3>预约与支付</h3>
+            <p>
+              下单前请先与客服确认档位、时长与保底，确认后支付定金即视为锁单；临时取消请提前 30 分钟说明，否则定金不退。
+            </p>
+          </div>
+
+          <div class="doc">
+            <h3>售后说明</h3>
+            <p>
+              如遇打手态度问题、迟到、消极游戏，可截图联系客服，核实后全额退款或补单。除店内重大过错导致退卡，退款收取
+              30% 手续费。
+            </p>
+          </div>
+
+          <div class="doc">
+            <h3>温馨提示</h3>
+            <p>请理性消费、适度游戏；未成年人请勿下单。最终解释权归捣蛋鬼电竞所有。</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- ==================== 页面 4 / 我的 ==================== -->
+      <!-- ✏️ 可改：本页是展示用的资料页，昵称、会员等级、统计数字都在下面，可按需替换 -->
+      <main class="page hidden" id="page-mine">
+        <div class="mine">
+          <div class="mine-card">
+            <img data-img="logo" alt="店铺 logo" />
+            <div class="t">
+              <h3>捣蛋鬼 · 板板</h3>
+              <p>KOOK 000513 · 欢迎回来</p>
+            </div>
+            <div class="lv">普通会员</div>
+          </div>
+
+          <div class="mine-stat">
+            <div><b>0</b><span>累计消费(r)</span></div>
+            <div><b>0</b><span>剩余余额(r)</span></div>
+            <div><b>0</b><span>本月单数</span></div>
+          </div>
+
+          <div class="list">
+            <div class="li" data-act="orders">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5" />
+                  <path d="M6.5 2v20" />
+                  <path d="M20 21H6.5" />
+                </svg>
+              </div>
+              <span>我的订单</span>
+              <small>暂无订单</small>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="li" data-act="vip">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M3 8l4.5 3L12 5l4.5 6L21 8l-2 9H5l-2-9z" />
+                </svg>
+              </div>
+              <span>会员权益</span>
+              <small>VIP1 起享</small>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="li" data-act="contact">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path
+                    d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1-8.7 2 2 0 0 1 2.1-2h3a2 2 0 0 1 2 1.7c.1.9.3 3.5.7 5.1a2 2 0 0 1-.5 2L8.1 11a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.5c1.6.4 3.2.6 5.1.7a2 2 0 0 1 1.7 2z"
+                  />
+                </svg>
+              </div>
+              <span>联系客服</span>
+              <small>KOOK 000513</small>
+              <div class="arrow">›</div>
+            </div>
+
+            <div class="li" data-act="notice">
+              <div class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                </svg>
+              </div>
+              <span>下单须知</span>
+              <div class="arrow">›</div>
+            </div>
+          </div>
+
+          <div class="foot" style="padding-top: 16px">· 理性消费，适度游戏 ·</div>
+        </div>
+      </main>
+
+      <!-- ==================== 底部导航（图标为固定代码） ==================== -->
+      <nav class="tabbar" id="tabbar">
+        <div class="tab on" data-page="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+            <path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          <span>首页</span>
+        </div>
+        <div class="tab" data-page="intro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.9" />
+            <path d="M16 3.1a4 4 0 0 1 0 7.8" />
+          </svg>
+          <span>陪玩简介</span>
+        </div>
+        <div class="tab" data-page="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+          </svg>
+          <span>下单须知</span>
+        </div>
+        <div class="tab" data-page="mine">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span>我的</span>
+        </div>
+      </nav>
+
+      <!-- 侧边客服按钮 -->
+      <button class="fab" id="fab" aria-label="联系客服">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+          />
+        </svg>
+        <span>客服</span>
+      </button>
+    </div>
+
+    <!-- ==================== 底部弹层（价格详情 / 联系客服共用） ==================== -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sheet" id="sheet">
+      <div class="sheet-head">
+        <button class="back" id="sheetBack">‹</button>
+        <h3 id="sheetTitle">价格详情</h3>
+        <button class="x" id="sheetClose">×</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+    <div class="toast" id="toast">已复制</div>
+    <!-- ==========================================================================
+       【第 1 区】需要修改的内容：文字 / 价格 / 福利 / 客服信息
+       改完保存、刷新页面即可，不用动下面第 2 区的代码
+    ========================================================================== -->
+    <script>
+      /* =============================================================================
+      【第 1 区】需要修改的内容（文字 / 价格 / 福利 / 客服信息）
+      -----------------------------------------------------------------------------
+      改价格、改文案、换客服号，全都在这一区里找；改完保存、刷新页面即可生效。
+      注意：只改引号 ' ' 里面的字，不要动括号、逗号、方括号等符号。
+      ============================================================================= */
+
+      /* -----------------------------------------------------------------------------
+      1.1 店铺基础信息
+      ----------------------------------------------------------------------------- */
+      const SHOP = {
+        brand: '椰梨电竞', // 顶栏 + 浏览器标签页的店名
+        name: '捣蛋鬼电竞', // 正文店名：欢迎卡
+        slogan: '欢迎光临捣蛋鬼电竞，祝你天天开心呀！', // 欢迎卡下面那行小字
+        kook: '000513', // KOOK 频道号
+        wechat: 'DDG-CLUB', // 微信号
+        qq: '000513', // QQ 号
+        hours: '每天 12:00 — 次日 02:00', // 营业时间
+      };
+
+      /* -----------------------------------------------------------------------------
+      1.2 图片
+      推荐做法：把新图命名成 logo.webp / banner.webp，直接覆盖 images/ 里的同名文件。
+      也可以不放文件，把下面的路径改成你自己的图片地址。
+      尺寸建议：logo 用正方形（比如 400×400），banner 用横图（比例约 3:2 到 16:9）。
+      ----------------------------------------------------------------------------- */
+      const IMAGES = {
+        logo: 'images/logo.webp', // 店铺 logo：欢迎卡、我的页、客服弹层都用它
+        banner: 'images/banner.webp', // 横幅里的吉祥物插画
+      };
+
+      /* -----------------------------------------------------------------------------
+      1.3 首页横幅 · 第 1 屏：专属日常预存表
+      rows 里每一行是 [金额, 赠送内容]，可以随意增删行数
+      ----------------------------------------------------------------------------- */
+      const PRESTORE = {
+        badge: 'DDG CLUB · 2026', // 左上角小标签
+        title: '专属日常预存表',
+        subtitle: 'DAILY PRE-STORE',
+        rows: [
+          ['520 r', '送 98 折优惠券一张'],
+          ['999 r', '98 折券 + 30r + 冠名 3 天'],
+          ['1999 r', '98 折券 + 60r + 冠名 7 天'],
+          ['2999 r', '98 折券 3 张 + 冠名 10 天'],
+          ['5200 r', '98 折券 5 张 + 199r + 冠名 30 天'],
+        ],
+      };
+
+      /* -----------------------------------------------------------------------------
+      1.4 首页横幅 · 第 2 屏：天使福利表（VIP）
+      levels 里每一行是 [等级, 达到条件, 专属权益]
+      这份数据同时供给「板板权益」价格格子里的表格，改一处两边都会更新
+      ----------------------------------------------------------------------------- */
+      const VIP = {
+        title: '天使福利表',
+        subtitle: 'VIP BENEFITS',
+        note: '· 最终解释权归椰梨电竞所有 ·',
+        levels: [
+          ['VIP1', '累计消费 1000r', 'KOOK + V 专属小窝'],
+          ['VIP2', '累计消费 5000r', '以上福利 + 趣味单 9 折券一张'],
+          ['VIP3', '累计消费 10000r', '9 折券一张 + 每周一单保底单 +100w'],
+          ['VIP4', '累计消费 20000r', '9 折券两张 + 每周一单 +150w + 通行证一套'],
+          ['VIP5', '累计消费 40000r', '9 折券三张 + 每周一单 +200w + 刀皮一套'],
+          ['VIP6', '累计消费 50000r', '9 折券五张 + 每周一单 +300w + 飓风 3 耳机或等价实物'],
+        ],
+      };
+
+      /* -----------------------------------------------------------------------------
+      1.5 首页横幅 · 第 3 屏：找我玩
+      ----------------------------------------------------------------------------- */
+      const FIND_ME = {
+        tag: 'FIND ME · 找我玩', // 卡片上方的小标签
+        label: 'KOOK 语音频道', // 频道号上面那行说明
+        note: '进频道找客服下单，全天有人在哦～', // 频道号下面那行小字
+      };
+
+      /* -----------------------------------------------------------------------------
+      1.6 联系客服弹层里的固定文案
+      ----------------------------------------------------------------------------- */
+      const CONTACT = {
+        subtitle: '随时找我们玩 · 客服在线',
+        copyLabel: '复制频道号',
+        tip: '进频道后找任意客服，报上「玩法 + 时长 + 人数」即可下单；不清楚档位可以直接问，客服会按需求给你推荐。',
+      };
+
+      /* =============================================================================
+      1.7 价格表菜单（首页九宫格 + 点开后的详情）
+      -----------------------------------------------------------------------------
+      一个 { ... } 就是一个格子，字段说明：
+
+      id       唯一标识，不要和别人重复（英文/数字都行）
+      name     格子上显示的名字
+      icon     图标名，可选：tag gift dice crown star heart shield spark
+                           flame skull users box bolt coin
+      tint     配色：'pink'（粉）或 'purple'（紫）
+      tagline  右上角小角标，可不写
+      detail   点开后的详情内容：
+        sub     标题下方那行小字
+        blocks  内容块，按顺序往下排，支持下面 6 种写法：
+
+          { type: 'heading', text: '小标题' }
+          { type: 'table',   head: ['列1', '列2', '列3'], rows: [['a', 'b', 'c'], ...] }
+          { type: 'note',    title: '注', items: ['第一条', '第二条'] }
+          { type: 'chips',   items: [{ k: '68 保 568w', v: '体验单', tag: '角标', wide: true }] }
+          { type: 'bullets', items: ['第一条', '第二条'] }
+          { type: 'text',    text: '一段说明文字', muted: true }
+
+      表格列数可以是 2～4 列；chips 里的 wide: true 表示这一张占两格；
+      muted: true 会变成灰色小字（一般用来放「最终解释权」这类备注）。
+      ============================================================================= */
+      const PRICE_CATEGORIES = [
+        /* ---------------------------- 基础价格 ---------------------------- */
+        {
+          id: 'base',
+          name: '基础保底小时价格表',
+          icon: 'tag',
+          tint: 'pink',
+          tagline: '机密版',
+          detail: {
+            sub: '机密版 · 保底陪玩价格表',
+            blocks: [
+              { type: 'heading', text: '机密陪玩单' },
+              {
+                type: 'table',
+                head: ['陪玩等级', '陪玩价格', '人头标准'],
+                rows: [
+                  ['捣蛋鬼（娱乐）', '35/h', '无技术客诉，仅情绪价值'],
+                  ['中鬼', '50/h', '每小时仅计算前四把 5 头'],
+                  ['大鬼', '70/h', '每小时仅计算前四把 7 头'],
+                  ['大王鬼', '100/h', '每小时仅计算前四把 9 头'],
+                ],
+              },
+              {
+                type: 'note',
+                title: '注',
+                items: [
+                  '捣蛋鬼（娱乐）档位最低 444 半改枪进图，需要金包左轮过点卡；无技术客诉，仅情绪价值。',
+                  '小时单除娱乐档位双倍必须包撤一把 +500w；其余档位四头五甲五弹、金包左轮过点卡，双倍包一张红卡，单陪结单标准二选一。',
+                  '1p2 不加钱，1p1 需要加 10/h，甜蜜单加 20/h。',
+                ],
+              },
+              { type: 'heading', text: '机密保底单' },
+              {
+                type: 'chips',
+                items: [
+                  { k: '68 保 568w', v: '体验单', tag: '一周可下一次', wide: true },
+                  { k: '128R', v: '保 1088w' },
+                  { k: '198R', v: '保 1688w' },
+                  { k: '288R', v: '保 2688w' },
+                  { k: '388R', v: '保 3688w' },
+                  { k: '588R', v: '保 5788w' },
+                  { k: '888R', v: '保 8888w' },
+                ],
+              },
+              { type: 'heading', text: '下单须知' },
+              {
+                type: 'bullets',
+                items: [
+                  '体验单 80w、保底单 50w 视为卡保底。',
+                  '连炸 3 把打手需主动询问是否换人，连炸 5 把强制换人。',
+                  '炸补保险价值超过 50w 无炸补，超出部分计入保底；炸补 30w，丢包视为炸单。',
+                  '双倒（不含张姐自救、巴克什老板呆在飞鼠、航天呆在飞升等加餐）老板兜底本局物资白送。',
+                  '保底单默认双倍。',
+                ],
+              },
+              { type: 'text', text: '最终解释权归捣蛋鬼电竞所有', muted: true },
+            ],
+          },
+        },
+
+        /* ---------------------------- 趣味单 ---------------------------- */
+        {
+          id: 'giant',
+          name: '趣味单188小小巨人',
+          icon: 'users',
+          tint: 'purple',
+          detail: {
+            sub: '趣味玩法 · 一起来当巨人',
+            blocks: [
+              { type: 'text', text: '两位打手全程贴身保护，老板只管捡物资，小小巨人体型也能横着走。' },
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['小小巨人', '2 小时', '188r', '保 888w']],
+              },
+              {
+                type: 'bullets',
+                items: [
+                  '每日限量 3 单，需提前 1 小时预约。',
+                  '不含加餐，加餐按小时单价格另算。',
+                  '全程双陪，掉线可补时长。',
+                ],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'dogtag',
+          name: '趣味单188狗牌悬赏令',
+          icon: 'skull',
+          tint: 'pink',
+          tagline: '新赛季',
+          detail: {
+            sub: '狗牌悬赏 · 收集控福音',
+            blocks: [
+              { type: 'text', text: '按悬赏令收集狗牌，凑齐指定数量即可结算，打手全程配合不抢牌。' },
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['狗牌悬赏令', '2.5 小时', '188r', '保 1088w']],
+              },
+              {
+                type: 'note',
+                title: '说明',
+                items: ['狗牌按局结算，未凑齐按实际数量折算。', '禁止老板自行卡局、挂机，否则视为完成。'],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'ladder',
+          name: '趣味单节节高',
+          icon: 'star',
+          tint: 'pink',
+          detail: {
+            sub: '越玩越高 · 三档可选',
+            blocks: [
+              {
+                type: 'table',
+                head: ['档位', '价格', '保底', '赠送'],
+                rows: [
+                  ['节节高 · 小', '188r', '888w', '红卡一张'],
+                  ['节节高 · 中', '288r', '1888w', '红卡两张'],
+                  ['节节高 · 大', '388r', '3888w', '红卡三张 + 金包'],
+                ],
+              },
+              { type: 'bullets', items: ['每档位每日限接 2 单。', '保底不卡保底，按实际撤离物资结算。'] },
+            ],
+          },
+        },
+
+        {
+          id: 'blindbox',
+          name: '趣味单盲盒烧心单',
+          icon: 'box',
+          tint: 'purple',
+          tagline: '随机玩法',
+          detail: {
+            sub: '开盲盒 · 玩的就是心跳',
+            blocks: [
+              { type: 'text', text: '下单后由客服抽取玩法卡，可能是一把梭哈、也可能是空手进图，主打一个刺激。' },
+              {
+                type: 'chips',
+                items: [
+                  { k: '99R', v: '小盲盒' },
+                  { k: '188R', v: '大盲盒' },
+                  { k: '288R', v: '烧心盲盒', wide: true },
+                ],
+              },
+              {
+                type: 'bullets',
+                items: ['盲盒玩法一旦抽取不可更换。', '抽到高价值玩法按店内规则补差价。', '未成年人请勿参与。'],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'brick',
+          name: '趣味单大红砖',
+          icon: 'box',
+          tint: 'purple',
+          detail: {
+            sub: '一砖在手 · 见谁拍谁',
+            blocks: [
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['大红砖', '2 小时', '188r', '保 888w']],
+              },
+              { type: 'bullets', items: ['全程双陪，主打一个拍人快乐。', '不含加餐，加餐另计。'] },
+            ],
+          },
+        },
+
+        {
+          id: 'mom',
+          name: '趣味单妈妈单',
+          icon: 'heart',
+          tint: 'pink',
+          detail: {
+            sub: '被照顾的感觉 · 全程保姆级',
+            blocks: [
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['妈妈单', '2 小时', '188r', '保 888w']],
+              },
+              { type: 'text', text: '打手全程帮你理包、架枪、报点，你只负责活着撤离。' },
+              { type: 'bullets', items: ['每日限接 2 单。', '需要老板配合语音沟通。'] },
+            ],
+          },
+        },
+
+        {
+          id: 'outlaw',
+          name: '趣味单法外狂徒',
+          icon: 'flame',
+          tint: 'purple',
+          detail: {
+            sub: '整活玩法 · 快乐至上',
+            blocks: [
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['法外狂徒', '2 小时', '188r', '保 888w']],
+              },
+              {
+                type: 'note',
+                title: '玩法说明',
+                items: ['进图后按客服指定路线整活，不追求战绩。', '全程双陪护驾，掉线补时长。'],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'pacific',
+          name: '趣味单环太平洋',
+          icon: 'shield',
+          tint: 'pink',
+          detail: {
+            sub: '大场面 · 火力全开',
+            blocks: [
+              {
+                type: 'table',
+                head: ['玩法', '时长', '价格', '保底'],
+                rows: [['环太平洋', '2.5 小时', '188r', '保 1088w']],
+              },
+              {
+                type: 'bullets',
+                items: [
+                  '需要老板自带一定装备，具体私聊客服。',
+                  '每日限接 1 单，需提前预约。',
+                  '保底按实际撤离物资结算。',
+                ],
+              },
+            ],
+          },
+        },
+
+        /* ---------------------------- 套餐 / 活动 ---------------------------- */
+        {
+          id: 'season',
+          name: '新赛季33小时陪',
+          icon: 'bolt',
+          tint: 'purple',
+          tagline: '超值包',
+          detail: {
+            sub: '新赛季冲分套餐',
+            blocks: [
+              { type: 'chips', items: [{ k: '33 小时', v: '新赛季陪玩套餐', wide: true }] },
+              {
+                type: 'table',
+                head: ['档位', '单价', '合计'],
+                rows: [
+                  ['娱乐档', '35/h', '1155r'],
+                  ['中鬼档', '50/h', '1650r'],
+                  ['大鬼档', '70/h', '2310r'],
+                ],
+              },
+              {
+                type: 'bullets',
+                items: [
+                  '33 小时可拆分使用，有效期 30 天。',
+                  '提前 2 小时预约，临时取消请提前 30 分钟说明。',
+                  '套餐内不叠加其他折扣券。',
+                ],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'trial',
+          name: '体验单测评活动',
+          icon: 'heart',
+          tint: 'pink',
+          tagline: '首单特惠',
+          detail: {
+            sub: '第一次来 · 先体验再决定',
+            blocks: [
+              { type: 'chips', items: [{ k: '68R', v: '首单体验 · 保 568w', wide: true }] },
+              {
+                type: 'bullets',
+                items: [
+                  '每位老板限购一次，需验证首次下单。',
+                  '体验单不参与其他优惠叠加。',
+                  '体验结束后 24 小时内下单正价单，可抵 30r。',
+                ],
+              },
+            ],
+          },
+        },
+
+        {
+          id: 'double11',
+          name: '双十一限定活动',
+          icon: 'gift',
+          tint: 'pink',
+          tagline: '限时',
+          detail: {
+            sub: '一年一次 · 手慢无',
+            blocks: [
+              {
+                type: 'bullets',
+                items: [
+                  '满 520r 减 50r，满 999r 减 120r。',
+                  '下单即送趣味单 9 折券一张。',
+                  '活动期间预存 1999r 及以上，额外赠送冠名位 7 天。',
+                  '活动时间以客服公告为准，不与会员折扣叠加。',
+                ],
+              },
+            ],
+          },
+        },
+
+        /* ---------------------------- 会员 ---------------------------- */
+        {
+          id: 'vip',
+          name: '板板权益',
+          icon: 'crown',
+          tint: 'purple',
+          tagline: 'VIP1-6',
+          detail: {
+            sub: '天使福利表',
+            blocks: [
+              {
+                type: 'table',
+                head: ['等级', '累计消费', '专属权益'],
+                // 这一行会自动读取上面 1.4 的 VIP 数据，不用另外改
+                rows: VIP.levels.map(([level, need, perk]) => [level, need.replace('累计消费 ', ''), perk]),
+              },
+              { type: 'text', text: '权益自达成当日起生效，有效期 90 天；最终解释权归捣蛋鬼电竞所有。', muted: true },
+            ],
+          },
+        },
+      ];
+    </script>
+
+    <!-- ==========================================================================
+       【第 2 区】固定代码：渲染与交互逻辑（不改内容就不用动这里）
+    ========================================================================== -->
+    <script>
+      /* =============================================================================
+      【第 2 区】固定代码 —— 渲染与交互逻辑
+      -----------------------------------------------------------------------------
+      这里负责把【第 1 区】的数据画到页面上，并处理点击、弹层、轮播等交互。
+      不改成文字内容的话，这一区可以完全不动。
+      想换整体配色/圆角/阴影，请到 <style> 最上方的「主题配色」变量里改。
+      ============================================================================= */
+
+      /* -----------------------------------------------------------------------------
+      2.1 小工具
+      ----------------------------------------------------------------------------- */
+      const $ = (selector, scope = document) => scope.querySelector(selector);
+      const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+      /** 把文字里的 < > & " 转义掉，避免内容里的符号把页面结构弄坏 */
+      const esc = (value) =>
+        String(value).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+
+      /* -----------------------------------------------------------------------------
+      2.2 价格格子的图标库（线性图标，stroke 绘制）
+      ----------------------------------------------------------------------------- */
+      const ICONS = {
+        tag: '<path d="M20.6 13.4 12 22l-8-8V4h10l6.6 6.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+        gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8S9.5 3 7 4.5 8.5 8 12 8z"/><path d="M12 8s2.5-5 5-3.5S15.5 8 12 8z"/>',
+        dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="8.5" cy="15.5" r="1"/><circle cx="15.5" cy="15.5" r="1"/>',
+        crown: '<path d="M3 8l4.5 3L12 5l4.5 6L21 8l-2 9H5l-2-9z"/><path d="M5 21h14"/>',
+        star: '<path d="m12 3 2.7 5.6 6.3.9-4.5 4.4 1.1 6.1L12 17.3 7.4 20l1.1-6.1L4 9.5l6.3-.9L12 3z"/>',
+        heart:
+          '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+        spark:
+          '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+        flame:
+          '<path d="M12 22c4 0 7-2.5 7-6.5 0-3-2-5-3.5-7C14 6 12 3 12 3s-1 4-3.5 6.5C7 11 5 13 5 15.5 5 19.5 8 22 12 22z"/><path d="M12 18a2.5 2.5 0 0 0 2.5-2.5c0-1.2-1-2-2.5-3.5-1.5 1.5-2.5 2.3-2.5 3.5A2.5 2.5 0 0 0 12 18z"/>',
+        skull:
+          '<path d="M12 2a8 8 0 0 0-8 8c0 2.5 1.2 4 2.5 5V17a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2c1.3-1 2.5-2.5 2.5-5a8 8 0 0 0-8-8z"/><circle cx="9" cy="10" r="1.4"/><circle cx="15" cy="10" r="1.4"/><path d="M9 19v2M15 19v2"/>',
+        users:
+          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>',
+        box: '<path d="m21 8-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+        bolt: '<path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/>',
+        coin: '<circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M12 12v6"/><path d="M9 15h6"/>',
+      };
+
+      /** 按名字取一段图标 SVG，名字写错时退回星星 */
+      function iconSvg(name) {
+        const paths = ICONS[name] || ICONS.star;
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.3 把 IMAGES 里的图片地址塞到页面上所有 [data-img] 元素
+      ----------------------------------------------------------------------------- */
+      function applyImages() {
+        $$('[data-img]').forEach((img) => {
+          const key = img.dataset.img;
+          if (IMAGES[key]) img.src = IMAGES[key];
+        });
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.4 首页横幅（三屏）
+      ----------------------------------------------------------------------------- */
+      function renderBanner() {
+        const art = '<img class="art" data-img="banner" alt="吉祥物插画" />';
+
+        $('#slides').innerHTML = `
+    <!-- 第 1 屏：预存表 -->
+    <div class="slide s1">
+      <div class="mini">${esc(PRESTORE.badge)}</div>
+      ${art}
+      <div class="panel">
+        <h3>${esc(PRESTORE.title)}</h3>
+        <div class="en">${esc(PRESTORE.subtitle)}</div>
+        ${PRESTORE.rows
+          .map(([price, desc]) => `<div class="row"><b>${esc(price)}</b><span>${esc(desc)}</span></div>`)
+          .join('')}
+      </div>
+    </div>
+
+    <!-- 第 2 屏：天使福利表 -->
+    <div class="slide s2">
+      <div class="top">
+        <h3>${esc(VIP.title)}</h3>
+        <div class="en">${esc(VIP.subtitle)}</div>
+      </div>
+      <div class="vip">
+        ${VIP.levels
+          .map(([level, need, perk]) => `<div class="v"><b>${esc(level)}</b>${esc(need)} · ${esc(perk)}</div>`)
+          .join('')}
+      </div>
+      <div class="paw">${esc(VIP.note)}</div>
+    </div>
+
+    <!-- 第 3 屏：找我玩 -->
+    <div class="slide s3">
+      <div class="card">
+        <span class="tag">${esc(FIND_ME.tag)}</span>
+        <div class="kook">${esc(FIND_ME.label)}</div>
+        <div class="num">${esc(SHOP.kook)}</div>
+        <div class="btm">${esc(FIND_ME.note)}</div>
+      </div>
+      ${art}
+    </div>`;
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.5 首页价格表格子
+      ----------------------------------------------------------------------------- */
+      function renderGrid() {
+        $('#grid').innerHTML = PRICE_CATEGORIES.map(
+          (cat) => `
+    <div class="cat" data-id="${esc(cat.id)}">
+      <div class="ic${cat.tint === 'purple' ? ' alt' : ''}">${iconSvg(cat.icon)}</div>
+      <div class="nm">${esc(cat.name)}</div>
+      ${cat.tagline ? `<div class="tagline">${esc(cat.tagline)}</div>` : ''}
+    </div>`,
+        ).join('');
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.6 价格详情内容（把 detail.blocks 逐个画出来）
+      ----------------------------------------------------------------------------- */
+      function renderDetail(cat) {
+        const detail = cat.detail || {};
+        let html = `<div class="dsub">${esc(detail.sub || '')}</div>`;
+
+        (detail.blocks || []).forEach((block) => {
+          if (block.type === 'heading') {
+            html += `<div class="dh"><span>${esc(block.text)}</span></div>`;
+            return;
+          }
+
+          if (block.type === 'table') {
+            const tableClass = block.head.length >= 4 ? 't4' : 't3';
+            html += `<div class="tbl ${tableClass}"><table><thead><tr>`;
+            html += block.head.map((th) => `<th>${esc(th)}</th>`).join('');
+            html += '</tr></thead><tbody>';
+            block.rows.forEach((row) => {
+              html += '<tr>';
+              row.forEach((cell, i) => {
+                // 第 2 列（价格）高亮显示
+                const cellClass = i === 1 && row.length >= 3 ? ' class="mid"' : '';
+                html += `<td${cellClass}>${esc(cell)}</td>`;
+              });
+              html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+            return;
+          }
+
+          if (block.type === 'note') {
+            html += `<div class="note"><b>${esc(block.title || '注')}：</b>`;
+            html += block.items.map((text, i) => `<div>${i + 1}. ${esc(text)}</div>`).join('');
+            html += '</div>';
+            return;
+          }
+
+          if (block.type === 'chips') {
+            html += `<div class="chips">${block.items
+              .map(
+                (item) => `
+        <div class="chip${item.wide ? ' wide' : ''}">
+          ${item.tag ? `<div class="tag">${esc(item.tag)}</div>` : ''}
+          <div class="k">${esc(item.k)}</div>
+          <div class="v">${esc(item.v)}</div>
+        </div>`,
+              )
+              .join('')}</div>`;
+            return;
+          }
+
+          if (block.type === 'bullets') {
+            html += `<ul class="bullets">${block.items.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`;
+            return;
+          }
+
+          if (block.type === 'text') {
+            html += `<div class="dtext${block.muted ? ' dmuted' : ''}">${esc(block.text)}</div>`;
+          }
+        });
+
+        html += '<div class="dmuted">下拉查看更多 · 详情以客服确认为准</div>';
+        return html;
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.7 联系客服弹层内容
+      ----------------------------------------------------------------------------- */
+      function renderContact() {
+        return `
+    <div class="contact">
+      <div class="big"><img data-img="logo" alt="店铺 logo" /></div>
+      <h2>${esc(SHOP.name)}</h2>
+      <div class="sub">${esc(CONTACT.subtitle)}</div>
+
+      <div class="kookbox">
+        <div class="l">
+          <em>KOOK 频道号</em>
+          <div class="num">${esc(SHOP.kook)}</div>
+        </div>
+        <button id="copyKook">${esc(CONTACT.copyLabel)}</button>
+      </div>
+
+      <div class="ways">
+        <div class="way">
+          <em>WECHAT 微信</em>
+          <p>${esc(SHOP.wechat)}</p>
+        </div>
+        <div class="way">
+          <em>QQ</em>
+          <p>${esc(SHOP.qq)}</p>
+        </div>
+      </div>
+
+      <div class="hours">营业时间：${esc(SHOP.hours)}</div>
+      <div class="tipbox">${esc(CONTACT.tip)}</div>
+    </div>`;
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.8 底部弹层的开关（价格详情 / 联系客服共用）
+      ----------------------------------------------------------------------------- */
+      const sheet = $('#sheet');
+      const overlay = $('#overlay');
+      const sheetBody = $('#sheetBody');
+      const sheetTitle = $('#sheetTitle');
+
+      function openSheet(title, html) {
+        sheetTitle.textContent = title;
+        sheetBody.innerHTML = html;
+        sheetBody.scrollTop = 0;
+        applyImages(); // 弹层里如果有图片，这里补上地址
+        overlay.classList.add('on');
+        sheet.classList.add('on');
+        sheet.dataset.open = '1';
+      }
+
+      function closeSheet() {
+        overlay.classList.remove('on');
+        sheet.classList.remove('on');
+        sheet.dataset.open = '';
+      }
+
+      $('#overlay').addEventListener('click', closeSheet);
+      $('#sheetBack').addEventListener('click', closeSheet);
+      $('#sheetClose').addEventListener('click', closeSheet);
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeSheet();
+      });
+
+      /* -----------------------------------------------------------------------------
+      2.9 点击价格格子 → 打开详情
+      ----------------------------------------------------------------------------- */
+      $('#grid').addEventListener('click', (event) => {
+        const card = event.target.closest('.cat');
+        if (!card) return;
+        const cat = PRICE_CATEGORIES.find((item) => item.id === card.dataset.id);
+        if (cat) openSheet(cat.name, renderDetail(cat));
+      });
+
+      /* 侧边「客服」按钮 */
+      $('#fab').addEventListener('click', () => openSheet('联系客服', renderContact()));
+
+      /* -----------------------------------------------------------------------------
+      2.10 复制 KOOK 频道号
+      ----------------------------------------------------------------------------- */
+      document.addEventListener('click', (event) => {
+        if (event.target.id !== 'copyKook') return;
+        const text = SHOP.kook;
+        const done = () => toast(`已复制频道号：${text}`);
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(done)
+            .catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      });
+
+      /** 老浏览器 / 非安全环境下的复制兜底 */
+      function fallbackCopy(text, done) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (error) {
+          /* 忽略：复制失败也不影响页面其它功能 */
+        }
+        document.body.removeChild(textarea);
+        done();
+      }
+
+      /* 轻提示 */
+      let toastTimer;
+      function toast(message) {
+        const el = $('#toast');
+        el.textContent = message;
+        el.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('on'), 1800);
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.11 底部 tab 页面切换
+      ----------------------------------------------------------------------------- */
+      const PAGES = {
+        home: '#page-home',
+        intro: '#page-intro',
+        notice: '#page-notice',
+        mine: '#page-mine',
+      };
+
+      $('#tabbar').addEventListener('click', (event) => {
+        const tab = event.target.closest('.tab');
+        if (!tab) return;
+        switchPage(tab.dataset.page);
+      });
+
+      function switchPage(key) {
+        $$('.tab').forEach((tab) => tab.classList.toggle('on', tab.dataset.page === key));
+        Object.entries(PAGES).forEach(([pageKey, selector]) => {
+          const page = $(selector);
+          page.classList.toggle('hidden', pageKey !== key);
+          if (pageKey === key) page.scrollTop = 0;
+        });
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.12 「我的」页面菜单
+      ----------------------------------------------------------------------------- */
+      $('#page-mine').addEventListener('click', (event) => {
+        const row = event.target.closest('.li');
+        if (!row) return;
+
+        const action = row.dataset.act;
+        if (action === 'contact') {
+          openSheet('联系客服', renderContact());
+        } else if (action === 'notice') {
+          switchPage('notice');
+        } else if (action === 'vip') {
+          const vip = PRICE_CATEGORIES.find((cat) => cat.id === 'vip');
+          openSheet(vip.name, renderDetail(vip));
+        } else if (action === 'orders') {
+          toast('暂无订单，先去 KOOK 找客服下单吧');
+        }
+      });
+
+      /* -----------------------------------------------------------------------------
+      2.13 横幅轮播（自动播放 + 手指/鼠标拖动）
+      ----------------------------------------------------------------------------- */
+      function initCarousel() {
+        const slides = $('#slides');
+        const dots = $('#dots');
+        const total = $$('.slide', slides).length;
+
+        let index = 0;
+        let timer = null;
+        let startX = 0;
+        let deltaX = 0;
+        let dragging = false;
+
+        dots.innerHTML = Array.from({ length: total }, (_, i) => `<span${i === 0 ? ' class="on"' : ''}></span>`).join(
+          '',
+        );
+
+        function go(next, animate = true) {
+          index = (next + total) % total;
+          slides.style.transition = animate ? 'transform .45s cubic-bezier(.22,.9,.25,1)' : 'none';
+          slides.style.transform = `translateX(-${index * 100}%)`;
+          $$('span', dots).forEach((dot, i) => dot.classList.toggle('on', i === index));
+        }
+
+        function play() {
+          stop();
+          timer = setInterval(() => go(index + 1), 4200);
+        }
+
+        function stop() {
+          if (timer) clearInterval(timer);
+          timer = null;
+        }
+
+        function follow() {
+          slides.style.transition = 'none';
+          slides.style.transform = `translateX(${-index * 100}% + ${deltaX}px)`;
+        }
+
+        function settle(threshold) {
+          dragging = false;
+          go(Math.abs(deltaX) > threshold ? (deltaX < 0 ? index + 1 : index - 1) : index, Math.abs(deltaX) > threshold);
+          play();
+        }
+
+        /* 点小圆点切换 */
+        dots.addEventListener('click', (event) => {
+          const dot = event.target.closest('span');
+          if (!dot) return;
+          go($$('span', dots).indexOf(dot));
+          play();
+        });
+
+        /* 触屏拖动 */
+        const banner = $('#banner');
+        banner.addEventListener(
+          'touchstart',
+          (event) => {
+            startX = event.touches[0].clientX;
+            deltaX = 0;
+            dragging = true;
+            stop();
+          },
+          { passive: true },
+        );
+
+        banner.addEventListener(
+          'touchmove',
+          (event) => {
+            if (!dragging) return;
+            deltaX = event.touches[0].clientX - startX;
+            follow();
+          },
+          { passive: true },
+        );
+
+        banner.addEventListener('touchend', () => {
+          if (!dragging) return;
+          settle(40);
+        });
+
+        /* 鼠标拖动（桌面端） */
+        banner.addEventListener('mousedown', (event) => {
+          startX = event.clientX;
+          deltaX = 0;
+          dragging = true;
+          stop();
+          event.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (event) => {
+          if (!dragging) return;
+          deltaX = event.clientX - startX;
+          follow();
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (!dragging) return;
+          settle(50);
+        });
+
+        play();
+      }
+
+      /* -----------------------------------------------------------------------------
+      2.14 初始化：按顺序把数据和页面拼起来
+      ----------------------------------------------------------------------------- */
+      applyImages(); // 先补上静态位置的图片
+      renderBanner(); // 横幅要用到图片，所以放在 applyImages 之后
+      $('#topTitle').textContent = SHOP.brand;
+      $('#welcomeName').textContent = SHOP.name;
+      $('#welcomeDesc').textContent = SHOP.slogan;
+      renderGrid();
+      applyImages(); // 横幅是动态生成的，再补一次图片
+      initCarousel();
+
+      /* 防止桌面端整页跟着手指/滚轮乱滚，只让页面容器和弹层内容滚动 */
+      document.body.addEventListener(
+        'touchmove',
+        (event) => {
+          if (!event.target.closest('.page, .sheet-body')) event.preventDefault();
+        },
+        { passive: false },
+      );
+    </script>
+  </body>
+</html>
